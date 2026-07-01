@@ -1,0 +1,20 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDEs and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp files
+*.log
+.DS_Store

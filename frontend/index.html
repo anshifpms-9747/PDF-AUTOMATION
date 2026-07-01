@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Automator Studio</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" stroke="url(#paint0_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 2V8H20" stroke="url(#paint0_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FF512F"/>
+                            <stop offset="1" stop-color="#DD2476"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h2>PDF Studio</h2>
+            </div>
+            <nav>
+                <a href="#" class="nav-item active" data-tab="merge">Merge PDFs</a>
+                <a href="#" class="nav-item" data-tab="split">Split PDF</a>
+                <a href="#" class="nav-item" data-tab="convert">PDF to Image</a>
+                <a href="#" class="nav-item" data-tab="extract">Extract Text</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <header>
+                <h1 id="page-title">Merge PDFs</h1>
+                <p id="page-desc">Combine multiple PDF documents into a single file instantly.</p>
+            </header>
+
+            <div class="workspace">
+                <div class="upload-area" id="drop-zone">
+                    <div class="upload-icon">📄</div>
+                    <p>Drag & Drop your PDFs here or</p>
+                    <button class="btn-primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                    <input type="file" id="file-input" multiple accept=".pdf" style="display: none;">
+                </div>
+                
+                <div class="file-list" id="file-list">
+                    <!-- Files will be injected here via JS -->
+                </div>
+
+                <div class="actions">
+                    <button class="btn-gradient" id="action-btn">Merge PDFs</button>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div id="progress-container" class="progress-container hidden">
+                    <div class="progress-info">
+                        <span id="progress-text">Uploading...</span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notification/Result Area -->
+            <div id="notification-area" class="notification hidden">
+                <p id="notification-text">Success!</p>
+                <a id="download-link" href="#" class="btn-secondary hidden" download>Download File</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
